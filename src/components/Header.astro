@@ -51,7 +51,7 @@ const navItems = [
     id="mobile-bar"
     class="md:hidden flex items-center justify-between w-full max-w-sm
       px-3.5 py-1.5 rounded-full
-      bg-white/70 dark:bg-[#0e0e1a]/70 backdrop-blur-md
+      bg-white/90 dark:bg-[#0e0e1a]/90
       border border-gray-200/50 dark:border-white/[0.06]
       shadow-[0_1px_8px_rgba(0,0,0,0.04)] dark:shadow-none
       text-gray-600 dark:text-gray-300"
@@ -93,7 +93,7 @@ const navItems = [
   <div
     id="mobile-menu"
     class="md:hidden hidden absolute top-16 left-4 right-4 rounded-2xl shadow-xl
-      bg-white/90 dark:bg-gray-900/90 backdrop-blur-md
+      bg-white/95 dark:bg-gray-900/95
       border border-gray-200/60 dark:border-white/10
       overflow-hidden transition-all duration-300"
   >
@@ -192,25 +192,16 @@ const navItems = [
     transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  /* Only enhance on scroll where supported — very subtle */
+  /* Only enhance on scroll where supported — very subtle (desktop only;
+     the mobile bar stays static so phones don't animate a blur on scroll) */
   @supports (animation-timeline: scroll()) {
     #desktop-nav {
       animation: nav-shadow 1s linear both;
       animation-timeline: scroll();
       animation-range: 0 80px;
     }
-    #mobile-bar {
-      animation: nav-shadow-mobile 1s linear both;
-      animation-timeline: scroll();
-      animation-range: 0 80px;
-    }
     :global(html.dark) #desktop-nav {
       animation: nav-shadow-dark 1s linear both;
-      animation-timeline: scroll();
-      animation-range: 0 80px;
-    }
-    :global(html.dark) #mobile-bar {
-      animation: nav-shadow-dark-mobile 1s linear both;
       animation-timeline: scroll();
       animation-range: 0 80px;
     }
@@ -227,16 +218,6 @@ const navItems = [
     }
   }
 
-  @keyframes nav-shadow-mobile {
-    0%   { background-color: rgba(255,255,255,0.55); border-color: rgba(0,0,0,0.06); box-shadow: 0 1px 6px rgba(0,0,0,0.04); }
-    100% {
-      background-color: rgba(255, 255, 255, 0.8);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-color: rgba(0, 0, 0, 0.08);
-    }
-  }
 
   @keyframes nav-shadow-dark {
     0%   { background-color: rgba(14,14,26,0.45); border-color: rgba(255,255,255,0.06); box-shadow: none; }
@@ -249,14 +230,4 @@ const navItems = [
     }
   }
 
-  @keyframes nav-shadow-dark-mobile {
-    0%   { background-color: rgba(14,14,26,0.55); border-color: rgba(255,255,255,0.06); box-shadow: none; }
-    100% {
-      background-color: rgba(14, 14, 26, 0.75);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-color: rgba(255, 255, 255, 0.08);
-    }
-  }
 </style>

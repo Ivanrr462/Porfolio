@@ -2,18 +2,31 @@
 import "../styles/goat.css";
 ---
 
-<div id="goat-container" class="goat-container">
-  <img src="/images/goat.png" alt="Goat" class="goat-image" />
+<!--
+  Desktop-only easter egg (type "33"). On phones it's hidden and its image and
+  audio are never downloaded; on desktop the script loads them right away,
+  as before.
+-->
+<div id="goat-container" class="goat-container hidden md:block">
+  <img data-src="/images/goat.png" alt="Goat" class="goat-image" />
 </div>
 
-<audio id="goat-audio" src="/audios/goat.mp3"></audio>
+<audio id="goat-audio" data-src="/audios/goat.mp3" preload="auto"></audio>
 
 <script>
-  if (typeof document !== "undefined") {
+  const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
+  if (isDesktop) {
     let keySequence = "";
 
     const goatContainer = document.getElementById("goat-container");
+    const goatImage = goatContainer?.querySelector("img");
     const audioElement = document.getElementById("goat-audio");
+
+    if (goatImage?.dataset.src) goatImage.src = goatImage.dataset.src;
+    if (audioElement instanceof HTMLAudioElement && audioElement.dataset.src) {
+      audioElement.src = audioElement.dataset.src;
+    }
 
     function showGoat() {
       goatContainer?.classList.add("show");

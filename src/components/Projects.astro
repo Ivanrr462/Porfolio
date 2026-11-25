@@ -53,16 +53,18 @@ const REST = PROJECTS.slice(1);
 
 <div class="flex flex-col gap-4">
   <!-- Featured — bento large -->
-  <article class="group relative overflow-hidden rounded-2xl border border-gray-200/70 dark:border-white/[0.07] bg-white/80 dark:bg-white/[0.03] backdrop-blur-sm hover:bg-white dark:hover:bg-white/[0.05] hover:border-gray-200 dark:hover:border-white/10 hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:hover:shadow-none transition-all xl:flex xl:items-stretch">
+  <article class="group relative overflow-hidden rounded-2xl border border-gray-200/70 dark:border-white/[0.07] bg-white/90 md:bg-white/80 dark:bg-white/[0.03] md:backdrop-blur-sm hover:bg-white dark:hover:bg-white/[0.05] hover:border-gray-200 dark:hover:border-white/10 hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:hover:shadow-none transition-all xl:flex xl:items-stretch">
     <div class="relative overflow-hidden xl:w-[56%] shrink-0 bg-gray-50 dark:bg-black/20">
       <Image
         alt={FEATURED.title}
         class="h-64 sm:h-72 xl:h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.02]"
         src={FEATURED.image}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1280px) 560px, (min-width: 768px) 800px, 100vw"
       />
       <!-- very subtle gradient only at bottom for depth -->
       <div class="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-60 dark:from-black/20 pointer-events-none"></div>
-      <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 dark:bg-black/60 backdrop-blur border border-black/5 dark:border-white/10 px-2.5 py-1 text-[11px] font-medium tracking-wide text-gray-700 dark:text-gray-200">
+      <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 md:bg-white/90 dark:bg-black/70 md:dark:bg-black/60 md:backdrop-blur border border-black/5 dark:border-white/10 px-2.5 py-1 text-[11px] font-medium tracking-wide text-gray-700 dark:text-gray-200">
         <span class="size-1.5 rounded-full bg-emerald-500"></span> Featured
       </span>
     </div>
@@ -104,12 +106,14 @@ const REST = PROJECTS.slice(1);
   <!-- Secondary — bento 2 cols -->
   <div class="grid gap-4 md:grid-cols-2">
     {REST.map(({ image, title, description, tags, github, link }, i) => (
-      <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200/70 dark:border-white/[0.07] bg-white/80 dark:bg-white/[0.03] backdrop-blur-sm hover:bg-white dark:hover:bg-white/[0.05] hover:border-gray-200 dark:hover:border-white/10 hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:hover:shadow-none transition-all">
+      <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200/70 dark:border-white/[0.07] bg-white/90 md:bg-white/80 dark:bg-white/[0.03] md:backdrop-blur-sm hover:bg-white dark:hover:bg-white/[0.05] hover:border-gray-200 dark:hover:border-white/10 hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:hover:shadow-none transition-all">
         <div class="relative overflow-hidden bg-gray-50 dark:bg-black/20">
           <Image
             alt={title}
             class="h-48 sm:h-52 w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
             src={image}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 768px) 420px, 100vw"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-50 dark:from-black/20 pointer-events-none"></div>
         </div>

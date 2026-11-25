@@ -26,8 +26,3 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
-
-/* Lazy load optimization */
-img {
-  content-visibility: auto;
-}
