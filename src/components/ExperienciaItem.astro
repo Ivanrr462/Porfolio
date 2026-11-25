@@ -2,13 +2,14 @@
 interface Props {
   title: string;
   description: string;
+  highlights?: { label: string; text: string }[];
   link?: string;
   empresa: string;
   empresaUrl?: string;
   date: string;
 }
 
-const { title, description, link, date, empresa, empresaUrl } = Astro.props;
+const { title, description, highlights, link, date, empresa, empresaUrl } = Astro.props;
 ---
 
 <div
@@ -56,3 +57,18 @@ const { title, description, link, date, empresa, empresaUrl } = Astro.props;
   text-gray-600 dark:text-gray-300">
   {description}
 </p>
+
+{
+  highlights && highlights.length > 0 && (
+    <ul class="mt-3 space-y-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+      {highlights.map(({ label, text }) => (
+        <li class="flex gap-2">
+          <span class="mt-2 size-1.5 shrink-0 rounded-full bg-blue-500/70" aria-hidden="true" />
+          <span>
+            <strong class="font-medium text-gray-900 dark:text-white">{label}:</strong> {text}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
