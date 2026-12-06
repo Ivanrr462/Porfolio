@@ -1,156 +1,122 @@
 ---
 import { Image } from 'astro:assets';
-import SocialPill from "../components/SocialPill.astro";
-import Github from "./iconos/Github.astro";
-import Link from "./iconos/link.astro";
-
+import photobridgeImg from '../assets/projects/photobridge.webp';
 import techUniverseImg from '../assets/projects/techuniverse.png';
 import skylinkImg from '../assets/projects/SkyLink-2.jpg';
-import flickpickImg from '../assets/projects/flickpick.jpg';
 
-const TAGS = {
-  JAVASCRIPT: { name: "JavaScript", class: "bg-yellow-400/10 border-yellow-400/20 text-yellow-700 dark:text-yellow-300" },
-  DOCKER:     { name: "Docker",     class: "bg-blue-600/10 border-blue-600/20 text-blue-700 dark:text-blue-300" },
-  STRAPI:     { name: "Strapi",     class: "bg-indigo-500/10 border-indigo-500/20 text-indigo-700 dark:text-indigo-300" },
-  PHP:        { name: "PHP",        class: "bg-violet-500/10 border-violet-500/20 text-violet-700 dark:text-violet-300" },
-  LARAVEL:    { name: "Laravel",    class: "bg-red-500/10 border-red-500/20 text-red-700 dark:text-red-300" },
-  MYSQL:      { name: "MySQL",      class: "bg-blue-500/10 border-blue-500/20 text-blue-700 dark:text-blue-300" },
-  REACT:      { name: "React",      class: "bg-sky-500/10 border-sky-500/20 text-sky-700 dark:text-sky-300" },
-  TAILWIND:   { name: "Tailwind",   class: "bg-cyan-500/10 border-cyan-500/20 text-cyan-700 dark:text-cyan-300" },
+const FEATURED = {
+  id: 'photobridge',
+  title: 'PhotoBridge',
+  text: 'Your photos, from phone to computer in seconds. Scan a QR code, pick your photos and you\'re done. No cables, no accounts and nothing uploaded to the internet: everything travels over your home Wi-Fi.',
+  tags: ['Python', 'JavaScript'],
+  github: 'https://github.com/Ivanrr462/PhotoBridge',
+  link: 'https://photobridge.es/',
+  image: photobridgeImg,
+  alt: 'The PhotoBridge app on a computer: a QR code to scan with the phone, three steps to send photos and the folder where they are saved',
 };
 
 const PROJECTS = [
   {
-    title: "TechUniverse",
-    description:
-      "Full-stack e-commerce for tech products — Laravel REST API with Swagger docs and a React + TypeScript SPA frontend with cart, wishlist, and local caching.",
-    github: "https://github.com/Ivanrr462/TechUniverse",
-    link: "https://tech-universe1.vercel.app/",
+    title: 'TechUniverse',
+    text: 'Full-stack e-commerce for tech products: a Laravel REST API with token authentication (Sanctum), role-based access control, OpenAPI docs and PHPUnit tests, and a React + TypeScript SPA with cart, wishlist and local caching.',
+    tags: ['Laravel', 'React', 'TypeScript', 'Tailwind CSS'],
+    github: 'https://github.com/Ivanrr462/TechUniverse',
+    link: 'https://tech-universe1.vercel.app/',
     image: techUniverseImg,
-    tags: [TAGS.LARAVEL, TAGS.REACT, TAGS.TAILWIND],
+    alt: 'The TechUniverse home page with headphones, a laptop and a watch',
   },
   {
-    title: "SkyLink",
-    description:
-      "SPA for a fictional airline that lets users sign up, search for flights, and make bookings.",
-    github: "https://github.com/Ivanrr462/SkyLink",
+    title: 'SkyLink',
+    text: 'SPA for a fictional airline that lets users sign up, search for flights and make bookings.',
+    tags: ['JavaScript', 'Strapi', 'Docker'],
+    github: 'https://github.com/Ivanrr462/SkyLink',
     image: skylinkImg,
-    tags: [TAGS.JAVASCRIPT, TAGS.DOCKER, TAGS.STRAPI],
-  },
-  {
-    title: "FlickPick",
-    description:
-      "Online video rental platform developed as a final degree project.",
-    github: "https://github.com/Ivanrr462/FlickPick",
-    image: flickpickImg,
-    tags: [TAGS.PHP, TAGS.JAVASCRIPT, TAGS.MYSQL, TAGS.DOCKER],
+    alt: 'The SkyLink start page with a flight search form',
   },
 ];
 
-const FEATURED = PROJECTS[0];
-const REST = PROJECTS.slice(1);
+const codeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';
+const outIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 ---
 
-<div class="flex flex-col gap-4">
-  <!-- Featured — bento large -->
-  <article class="group relative overflow-hidden rounded-2xl border border-gray-200/70 dark:border-white/[0.07] bg-white/90 md:bg-white/80 dark:bg-white/[0.03] md:backdrop-blur-sm hover:bg-white dark:hover:bg-white/[0.05] hover:border-gray-200 dark:hover:border-white/10 hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:hover:shadow-none transition-all xl:flex xl:items-stretch">
-    <div class="relative overflow-hidden xl:w-[56%] shrink-0 bg-gray-50 dark:bg-black/20">
-      <Image
-        alt={FEATURED.title}
-        class="h-64 sm:h-72 xl:h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.02]"
-        src={FEATURED.image}
-        widths={[480, 800, 1200, 1600]}
-        sizes="(min-width: 1280px) 560px, (min-width: 768px) 800px, 100vw"
-      />
-      <!-- very subtle gradient only at bottom for depth -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-60 dark:from-black/20 pointer-events-none"></div>
-      <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 md:bg-white/90 dark:bg-black/70 md:dark:bg-black/60 md:backdrop-blur border border-black/5 dark:border-white/10 px-2.5 py-1 text-[11px] font-medium tracking-wide text-gray-700 dark:text-gray-200">
-        <span class="size-1.5 rounded-full bg-emerald-500"></span> Featured
-      </span>
+<section class="section" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="work-h" class="sec-title">Projects</h2>
     </div>
 
-    <div class="flex flex-1 flex-col p-6 xl:p-7">
-      <div class="flex-1">
-        <h3 class="text-[20px] font-semibold tracking-[-0.02em] text-gray-900 dark:text-white">
-          {FEATURED.title}
-        </h3>
-        <div class="mt-3 flex flex-wrap gap-1.5">
-          {FEATURED.tags.map((tag) => (
-            <span class={`rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none ${tag.class}`}>
-              {tag.name}
-            </span>
-          ))}
+    <article class="pj pj--featured" id={FEATURED.id}>
+      <a class="pj__shot" href={FEATURED.link} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <Image src={FEATURED.image} alt={FEATURED.alt} widths={[640, 960, 1440]} sizes="(min-width: 1024px) 760px, 100vw" />
+      </a>
+      <div class="pj__body">
+        <h3>{FEATURED.title}</h3>
+        <p class="pj__text">{FEATURED.text}</p>
+        <ul class="tags">{FEATURED.tags.map((t) => <li>{t}</li>)}</ul>
+        <div class="pj__links">
+          <a class="btn btn--primary btn--sm" href={FEATURED.link} target="_blank" rel="noopener noreferrer"><Fragment set:html={outIcon} />Live site</a>
+          <a class="btn btn--secondary btn--sm" href={FEATURED.github} target="_blank" rel="noopener noreferrer"><Fragment set:html={codeIcon} />Code</a>
         </div>
-        <p class="mt-4 text-sm leading-6 text-gray-600 dark:text-gray-400 text-pretty">
-          {FEATURED.description}
-        </p>
       </div>
+    </article>
 
-      <footer class="mt-6 flex flex-wrap items-center gap-2.5 pt-5 border-t border-gray-100 dark:border-white/5">
-        {FEATURED.github && (
-          <a href={FEATURED.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white px-4 py-2 text-xs font-medium hover:bg-gray-50 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/15 transition-colors">
-            <Github class="size-3.5" />
-            Code
+    <div class="pj-grid">
+      {PROJECTS.map((p) => (
+        <article class="pj">
+          <a class="pj__shot" href={p.link ?? p.github} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <Image src={p.image} alt={p.alt} widths={[480, 720, 960]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
           </a>
-        )}
-        {FEATURED.link && (
-          <a href={FEATURED.link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-2 text-xs font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
-            <Link class="size-3.5" />
-            Live Preview
-          </a>
-        )}
-      </footer>
-    </div>
-  </article>
-
-  <!-- Secondary — bento 2 cols -->
-  <div class="grid gap-4 md:grid-cols-2">
-    {REST.map(({ image, title, description, tags, github, link }, i) => (
-      <article class="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200/70 dark:border-white/[0.07] bg-white/90 md:bg-white/80 dark:bg-white/[0.03] md:backdrop-blur-sm hover:bg-white dark:hover:bg-white/[0.05] hover:border-gray-200 dark:hover:border-white/10 hover:shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:hover:shadow-none transition-all">
-        <div class="relative overflow-hidden bg-gray-50 dark:bg-black/20">
-          <Image
-            alt={title}
-            class="h-48 sm:h-52 w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
-            src={image}
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 768px) 420px, 100vw"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent opacity-50 dark:from-black/20 pointer-events-none"></div>
-        </div>
-
-        <div class="flex flex-1 flex-col p-5">
-          <h3 class="text-[17px] font-semibold tracking-[-0.02em] text-gray-900 dark:text-white">
-            {title}
-          </h3>
-
-          <div class="mt-2.5 flex flex-wrap gap-1.5">
-            {tags.map((tag) => (
-              <span class={`rounded-full border px-2 py-0.5 text-[11px] font-medium leading-none ${tag.class}`}>
-                {tag.name}
-              </span>
-            ))}
+          <div class="pj__body">
+            <h3>{p.title}</h3>
+            <p class="pj__text">{p.text}</p>
+            <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+            <div class="pj__links">
+              {p.link && <a class="btn btn--primary btn--sm" href={p.link} target="_blank" rel="noopener noreferrer"><Fragment set:html={outIcon} />Live site</a>}
+              <a class="btn btn--secondary btn--sm" href={p.github} target="_blank" rel="noopener noreferrer"><Fragment set:html={codeIcon} />Code</a>
+            </div>
           </div>
-
-          <p class="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-400 text-pretty line-clamp-3">
-            {description}
-          </p>
-
-          <footer class="mt-5 flex flex-wrap items-center gap-2 pt-4 border-t border-gray-100 dark:border-white/5">
-            {github && (
-              <a href={github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 px-3.5 py-1.5 text-xs font-medium hover:bg-gray-50 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white transition-colors">
-                <Github class="size-3.5" />
-                Code
-              </a>
-            )}
-            {link && (
-              <a href={link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-3.5 py-1.5 text-xs font-medium hover:bg-gray-800 transition-colors">
-                <Link class="size-3.5" />
-                Preview
-              </a>
-            )}
-          </footer>
-        </div>
-      </article>
-    ))}
+        </article>
+      ))}
+    </div>
   </div>
-</div>
+</section>
+
+<style>
+  .pj { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--bg);
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .pj:hover { transform: translateY(-2px); box-shadow: 0 12px 32px -16px color-mix(in oklab, var(--ink) 30%, transparent); }
+  }
+  .pj__shot { display: block; overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .pj__shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+  .pj__body { display: flex; flex-direction: column; gap: var(--s-3); padding: 20px 22px 22px; flex: 1; }
+  .pj h3 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 560; letter-spacing: -0.01em; }
+  .pj__text { margin: 0; color: var(--muted); font-size: 15px; line-height: 23px; }
+  .pj__links { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: auto; padding-top: var(--s-2); }
+  .pj__links .btn { gap: 8px; }
+  .pj__links svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* the latest project: the screenshot wide, the words beside it */
+  .pj--featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-bottom: var(--gutter); }
+  .pj--featured .pj__shot { aspect-ratio: auto; height: 100%; min-height: 340px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .pj--featured .pj__shot img { object-position: 50% 50%; }
+  .pj--featured .pj__body { padding: 28px 30px; justify-content: center; }
+  .pj--featured h3 { font-size: 28px; line-height: 34px; }
+  .pj--featured .pj__text { font-size: 16px; line-height: 25px; }
+  /* the words sit together in the middle: the buttons follow the tags, not the card's floor */
+  .pj--featured .pj__links { margin-top: var(--s-2); }
+
+  .pj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+
+  @media (max-width: 1023px) {
+    .pj--featured { grid-template-columns: minmax(0, 1fr); }
+    .pj--featured .pj__shot { min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+    .pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) {
+    .pj-grid { grid-template-columns: minmax(0, 1fr); }
+    .pj--featured .pj__body { padding: 20px 22px 22px; }
+    .pj--featured h3 { font-size: 24px; line-height: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pj { transition: none; } }
+</style>

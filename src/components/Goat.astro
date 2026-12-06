@@ -3,52 +3,56 @@ import "../styles/goat.css";
 ---
 
 <!--
-  Desktop-only easter egg (type "33"). On phones it's hidden and its image and
-  audio are never downloaded; on desktop the script loads them right away,
-  as before.
+  Desktop-only easter egg (type "33" outside a form field). The goat is kept in a template and added to the page only
+  when it is called, so the page shell holds nothing fixed of its own. On desktop the picture and the sound are fetched
+  on the first "3" typed; a phone never downloads either.
 -->
-<div id="goat-container" class="goat-container hidden md:block">
-  <img data-src="/images/goat.png" alt="Goat" class="goat-image" />
-</div>
-
-<audio id="goat-audio" data-src="/audios/goat.mp3" preload="auto"></audio>
+<template id="goat-template">
+  <div class="goat-container">
+    <img src="/images/goat.png" alt="" class="goat-image" />
+  </div>
+</template>
 
 <script>
   const isDesktop = window.matchMedia("(min-width: 768px)").matches;
 
   if (isDesktop) {
     let keySequence = "";
+    let goatContainer: HTMLElement | null = null;
 
-    const goatContainer = document.getElementById("goat-container");
-    const goatImage = goatContainer?.querySelector("img");
-    const audioElement = document.getElementById("goat-audio");
-
-    if (goatImage?.dataset.src) goatImage.src = goatImage.dataset.src;
-    if (audioElement instanceof HTMLAudioElement && audioElement.dataset.src) {
-      audioElement.src = audioElement.dataset.src;
-    }
+    let audio: HTMLAudioElement | null = null;
+    // the first "3" fetches the picture and the sound, so the goat is ready by the second
+    const warm = () => {
+      if (audio) return;
+      new Image().src = "/images/goat.png";
+      audio = new Audio("/audios/goat.mp3");
+      audio.preload = "auto";
+      audio.addEventListener("ended", () => goatContainer?.classList.remove("show"));
+    };
 
     function showGoat() {
-      goatContainer?.classList.add("show");
-      if (audioElement instanceof HTMLAudioElement) {
-        audioElement.currentTime = 0;
-        audioElement.play();
+      if (!goatContainer) {
+        const template = document.getElementById("goat-template") as HTMLTemplateElement | null;
+        if (!template) return;
+        goatContainer = (template.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+        document.body.append(goatContainer);
+        // one frame on the page before .show, so the slide-in plays the first time too
+        goatContainer.getBoundingClientRect();
       }
+      goatContainer.classList.add("show");
+      warm();
+      audio!.currentTime = 0;
+      audio!.play().catch(() => {});
     }
-
-    function hideGoat() {
-      goatContainer?.classList.remove("show");
-    }
-
-    audioElement?.addEventListener("ended", hideGoat);
 
     window.addEventListener("keydown", (event) => {
-      keySequence += event.key;
+      const target = event.target as HTMLElement | null;
+      // typing "33" in the contact form (a phone number, an age) must never call the goat
+      if (target && (target.isContentEditable || target.closest("input, textarea, select"))) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
 
-      if (keySequence.length > 2) {
-        keySequence = keySequence.slice(-2);
-      }
-
+      if (event.key === "3") warm();
+      keySequence = (keySequence + event.key).slice(-2);
       if (keySequence === "33") {
         showGoat();
         keySequence = "";

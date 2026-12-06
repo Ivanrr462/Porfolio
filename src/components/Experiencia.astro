@@ -1,74 +1,116 @@
 ---
-import ExperienciaItem from "./ExperienciaItem.astro";
+// Same wording as the LinkedIn profile and the GitHub README (PERFIL-UNIFICADO.md)
+const INPETRANSFER = 'https://inpetransfer.com/';
 
-const EXPERIENCIA = [
+const HIGHLIGHTS = [
+  { title: 'B2B API', text: 'Development, maintenance and evolution of a REST API that allows external agencies to check available destinations and vehicles and make bookings from their own platforms.' },
+  { title: 'Laravel modernization', text: 'Development of a new booking management system, migrating the back office to a more scalable and maintainable architecture.' },
+  { title: 'Back office', text: 'Corrective and evolutionary maintenance of the internal booking management system, resolving critical issues and implementing functional improvements.' },
+  { title: 'Agency and supplier portals', text: 'Delivery of new features, such as hierarchical sub-agency management and rejection reason tracking.' },
+  { title: 'Online booking (WordPress and PHP)', text: 'Optimization of the search and booking process, interface redesign, UX/UI improvements and implementation of additional stops.' },
+  { title: 'Technology upgrade', text: 'Migration of the back office, portals and WordPress from PHP 7.4 to PHP 8.4, resolving incompatibilities and adapting the code.' },
+];
+
+const EARLIER = [
   {
-    date: "September 2026 – Present",
-    title: "Full Stack Developer",
-    empresa: "Inpetransfer",
-    empresaUrl: "https://inpetransfer.com/",
-    description:
-      "Development and evolution of a technology platform for international transfer bookings, contributing to backend, frontend, B2B integrations and system modernization.",
-    highlights: [
-      {
-        label: "B2B API",
-        text: "Development, maintenance and evolution of a REST API that allows external agencies to check available destinations and vehicles and make bookings from their own platforms.",
-      },
-      {
-        label: "Laravel modernization",
-        text: "Development of a new booking management system, migrating the back office to a more scalable and maintainable architecture.",
-      },
-      {
-        label: "Back office",
-        text: "Corrective and evolutionary maintenance of the internal booking management system, resolving critical issues and implementing functional improvements.",
-      },
-      {
-        label: "Agency and supplier portals",
-        text: "Delivery of new features such as hierarchical sub-agency management and rejection reason tracking.",
-      },
-      {
-        label: "Online booking (WordPress & PHP)",
-        text: "Optimization of the search and booking flow, interface redesign, UX/UI improvements and implementation of additional stops.",
-      },
-      {
-        label: "Technology upgrade",
-        text: "Migration of the back office, portals and WordPress from PHP 7.4 to PHP 8.4, resolving incompatibilities and adapting the code.",
-      },
+    date: 'Feb 2026 – May 2026', title: 'Junior Web Developer', company: 'Tsunoa Games', url: 'https://tsunoagames.com/', meta: 'Internship · Málaga · Remote',
+    points: [
+      'Use and management of WordPress for website creation and maintenance.',
+      'Development and configuration of WordPress automations with the AutomatorWP plugin, to optimize processes and improve site efficiency.',
+      'Review, validation and adjustment of existing AutomatorWP automations.',
+      'Workflow management with GitLab Issue Boards for task tracking and team collaboration.',
     ],
+    tags: ['WordPress', 'AutomatorWP', 'GitLab'],
   },
   {
-    date: "February – May 2026",
-    title: "Junior Software Developer",
-    empresa: "Tsunoa Games",
-    empresaUrl: "https://tsunoagames.com/",
-    description:
-      "Built and maintained WordPress sites, developing and reviewing automations with AutomatorWP to optimize workflows. Managed team tasks using GitLab Issue Boards.",
+    date: 'Mar 2025 – Jun 2025', title: 'Junior Web Developer', company: 'Agencia Digital de Andalucía', url: 'https://www.juntadeandalucia.es/organismos/ada.html', meta: 'Internship · Málaga · On-site',
+    points: [
+      'Migration of a Microsoft Access database to LibreOffice Base and HeidiSQL, ensuring compatibility and data integrity.',
+      'Automated PowerShell scripts for critical servers, using AI to optimize daily processes and reduce manual intervention.',
+      'Kanban methodology for task management and project tracking.',
+    ],
+    tags: ['PowerShell', 'HeidiSQL', 'Kanban'],
   },
   {
-    date: "March – June 2025",
-    title: "Junior Web Developer",
-    empresa: "Agencia Digital de Andalucía",
-    empresaUrl: "https://www.juntadeandalucia.es/organismos/ada.html",
-    description:
-      "Migrated databases, automated critical tasks using AI-assisted PowerShell scripting, and managed projects with Kanban methodology.",
-  },
-  {
-    date: "March – June 2024",
-    title: "IT Technician",
-    empresa: "Emasa",
-    empresaUrl: "https://www.emasa.es/",
-    description:
-      "Managed critical infrastructure by automating deployments with AWX/Ansible and administering servers via ManageEngine. Maintained key systems including SQL Server, DNS, and BitLocker.",
+    date: 'Mar 2024 – Jun 2024', title: 'IT Technician', company: 'EMASA, Empresa Municipal Aguas de Málaga', url: 'https://www.emasa.es/', meta: 'Internship · Málaga',
+    points: [
+      'Management and administration of critical machines and servers with ManageEngine.',
+      'Creation and management of an AWX tower to deploy Ansible playbooks on Linux and Windows servers.',
+      'Critical data updates in SQL Server and corporate DNS record updates.',
+      'Software installation and BitLocker disk encryption on company machines.',
+    ],
+    tags: ['ManageEngine', 'AWX', 'Ansible', 'SQL Server'],
   },
 ];
+
 ---
 
-<ol class="relative border-s border-gray-300 dark:border-gray-700 ml-3">
-  {
-    EXPERIENCIA.map((experience) => (
-      <li class="mb-10 ms-4">
-        <ExperienciaItem {...experience} />
-      </li>
-    ))
+<section class="section" id="experience" aria-labelledby="experience-h">
+  <div class="wrap">
+    <h2 id="experience-h" class="sec-title">Work Experience</h2>
+
+    <article class="job job--now">
+      <p class="job__date">Sep 2026 – Present</p>
+      <div class="job__main">
+        <h3 class="job__role">Full Stack Developer, <a class="link" href={INPETRANSFER} target="_blank" rel="noopener noreferrer">Inpetransfer</a></h3>
+        <p class="job__meta">Málaga · On-site</p>
+        <p class="job__text">Development and evolution of a technology platform for international transfer bookings, contributing to backend, frontend, B2B integrations and system modernization.</p>
+        <ul class="tags"><li>Laravel</li><li>PHP 8.4</li><li>REST API</li><li>WordPress</li></ul>
+        <ul class="hl">
+          {HIGHLIGHTS.slice(0, 3).map(({ title, text }) => <li><h4>{title}</h4><p>{text}</p></li>)}
+        </ul>
+        <ul class="hl-more">
+          {HIGHLIGHTS.slice(3).map(({ title, text }) => <li><h4>{title}</h4><p>{text}</p></li>)}
+        </ul>
+      </div>
+    </article>
+
+    {EARLIER.map(({ date, title, company, url, meta, points, tags }) => (
+      <article class="job">
+        <p class="job__date">{date}</p>
+        <div class="job__main">
+          <h3 class="job__role">{title}, <a class="link" href={url} target="_blank" rel="noopener noreferrer">{company}</a></h3>
+          <p class="job__meta">{meta}</p>
+          <ul class="job__points">{points.map((p) => <li>{p}</li>)}</ul>
+          <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </article>
+    ))}
+
+  </div>
+</section>
+
+<style>
+  .job { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-2) var(--gutter); padding-block: var(--s-6);
+    border-top: 1px solid var(--line); }
+  .job__date { margin: 0; padding-top: 5px; font-family: var(--font-data); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .job__main { display: grid; gap: var(--s-3); }
+  .job__role { margin: 0; font-size: 20px; line-height: 28px; font-weight: 560; letter-spacing: -0.01em; }
+  .job__meta { margin: -6px 0 0; font-size: 14px; color: var(--muted); }
+  .job__text { margin: 0; color: var(--muted); max-width: 68ch; }
+  .job__points { list-style: disc; margin: 0; padding-left: 1.1em; color: var(--muted); max-width: 72ch; display: grid; gap: 4px; }
+  .job__points li { text-wrap: pretty; }
+  .job__points li::marker { color: var(--accent); }
+
+  /* the Inpetransfer highlights: the three biggest as tiles, three a row */
+  .hl { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hl li { padding: 16px 18px; border-radius: var(--r-md); background: var(--surface); }
+  .hl h4 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 560; }
+  .hl p { margin: 6px 0 0; font-size: 14px; line-height: 21px; color: var(--muted); text-wrap: pretty; }
+
+  /* the other three: the same words, lighter, no tile */
+  .hl-more { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) 12px; }
+  .hl-more li { padding: 4px 18px 0; }
+  .hl-more h4 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 560; }
+  .hl-more p { margin: 4px 0 0; font-size: 14px; line-height: 21px; color: var(--muted); text-wrap: pretty; }
+
+  @media (max-width: 1023px) {
+    .hl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hl-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-</ol>
+  @media (max-width: 639px) {
+    .job { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-5); }
+    .hl, .hl-more { grid-template-columns: minmax(0, 1fr); }
+    .hl-more li { padding: 0 2px; }
+  }
+</style>

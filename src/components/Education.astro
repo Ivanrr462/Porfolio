@@ -1,0 +1,59 @@
+---
+// Same wording as the LinkedIn profile and the GitHub README
+const STUDIES = [
+  { date: 'Sep 2024 – Jun 2026', title: 'Higher Vocational Degree in Web Application Development (DAW)', place: 'CPIFP Alan Turing · Grade 9.1' },
+  { date: 'Sep 2022 – Jun 2024', title: 'Higher Vocational Degree in Networked Systems Administration (ASIR)', place: 'IES Miguel Romero Esteo · Grade 7.68' },
+];
+
+const CERTS = [
+  { name: 'Curso profesional de Git', by: 'Código Facilito', date: 'May 2025' },
+  { name: 'Curso de Laravel Profesional', by: 'Código Facilito', date: 'May 2025' },
+  { name: 'Curso Profesional de Docker', by: 'Código Facilito', date: 'May 2025' },
+  { name: 'Taller de Análisis de Malware', by: 'Hack by Security', date: 'Aug 2024' },
+  { name: 'Curso de Responsive Web Design', by: 'OpenWebinars', date: 'May 2024' },
+  { name: 'Curso de PHP y MySQL: Creando sitios dinámicos', by: 'OpenWebinars', date: 'Oct 2023' },
+  { name: 'Curso de HTML5 y CSS3', by: 'OpenWebinars', date: 'Oct 2023' },
+];
+---
+
+<!-- education and certifications: after the skills, out of the work history's way -->
+<section class="section" id="education" aria-labelledby="education-h">
+  <div class="wrap">
+    <h2 id="education-h" class="sec-title">Education</h2>
+    <div class="xp-more">
+      <div>
+        {STUDIES.map(({ date, title, place }) => (
+          <article class="study">
+            <p class="study__date">{date}</p>
+            <h3 class="study__title">{title}</h3>
+            <p class="study__place">{place}</p>
+          </article>
+        ))}
+      </div>
+      <div>
+        <h3 class="sub-title">Certifications</h3>
+        <ul class="certs">
+          {CERTS.map(({ name, by, date }) => <li><span class="certs__name">{name}</span><span class="certs__meta">{by} · <span class="certs__date">{date}</span></span></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .xp-more { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); align-items: start; }
+  .study { display: grid; gap: 4px; padding-block: var(--s-5); border-top: 1px solid var(--line); }
+  .study:first-child { border-top: 0; padding-top: 0; }
+  .study__date, .certs__date { font-family: var(--font-data); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .study__date { margin: 0; }
+  .study__title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 560; letter-spacing: -0.01em; text-wrap: balance; }
+  .study__place { margin: 0; color: var(--muted); }
+  .xp-more .sub-title { margin-top: 0; }
+  .certs { list-style: none; margin: 0; padding: 0; }
+  .certs li { display: grid; gap: 2px; padding-block: 12px; border-top: 1px solid var(--line); }
+  .certs__name { font-weight: 500; }
+  .certs__meta { font-size: 14px; color: var(--muted); }
+  @media (max-width: 1023px) {
+    .xp-more { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  }
+</style>

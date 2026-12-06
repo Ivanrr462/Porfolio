@@ -1,74 +1,133 @@
 ---
-import '@fontsource/ubuntu';
 import Header from '../components/Header.astro';
-import '../styles/global.css';
-import Background from '../components/Background.astro';
 import Footer from '../components/Footer.astro';
+import Motion from '../components/Motion.astro';
 
 interface Props {
-	title: string
+	title: string;
+	description: string;
 }
 
-const {title} = Astro.props
+const { title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://ivanrios.vercel.app');
+const canonical = new URL(Astro.url.pathname, site).href;
+const shareImage = new URL('/share.jpg', site).href;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Desarrollador Full Stack especializado en crear soluciones web modernas. Experiencia con Laravel, JavaScript, Docker y más." />
-		<meta name="keywords" content="desarrollador, full stack, web, portfolio" />
-		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#050816" media="(prefers-color-scheme: dark)" />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content="Desarrollador Full Stack especializado en crear soluciones web modernas." />
-		<meta property="og:type" content="website" />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>{title}</title>
-		
-		<!-- DNS Prefetch -->
-		<link rel="dns-prefetch" href="//github.com" />
-		<link rel="dns-prefetch" href="//linkedin.com" />
-		
-		<!-- Evita flash de tema incorrecto -->
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={shareImage} />
+		<meta property="og:image:alt" content="Iván Ríos, Full Stack Developer" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)" />
+		<link rel="canonical" href={canonical} />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="site-kind" content="other" />
+		<meta name="page-type" content="service" />
+
+		<!-- the saved or system theme before the first paint, so the page never flashes the wrong one -->
 		<script is:inline>
-			const saved = localStorage.getItem('theme');
-			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-			const isDark = saved ? saved === 'dark' : prefersDark;
-			document.documentElement.classList.toggle('dark', isDark);
+			try {
+				const saved = localStorage.getItem('theme');
+				const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+				document.documentElement.classList.toggle('dark', dark);
+			} catch {}
 		</script>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="/assets/system.css" />
+		<link rel="stylesheet" href="/assets/ui/cards.css" />
+		<link rel="stylesheet" href="/assets/motion/motion.css" />
+		<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+		<link rel="stylesheet" href="/assets/layout/layout.css" />
+		<link rel="stylesheet" href="/assets/icons/icon.css" />
+		<style is:inline>
+			:root {
+				--p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+				--p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+				--p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+				--p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #3d4bff; --p-inv-action-ink: #ffffff;
+				--font-display: "Outfit", system-ui, sans-serif;
+				--font-text: "Outfit", system-ui, sans-serif;
+				--display-weight: 400;
+				--display-tracking: -0.03em;
+				--display-tracking-xl: -0.04em;
+				--live: #2f9e5f;
+				--font-data: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+			}
+			/* the dark theme the visitor can switch to: the same tokens, read for a dark room */
+			html.dark {
+				color-scheme: dark;
+				--p-bg: #0f1012; --p-surface: #1a1c20; --p-ink: #eef0f3; --p-muted: #a2a8b2;
+				--p-accent: #8aa4ff; --p-accent-ink: #0b0c0e; --p-action: #8aa4ff; --p-action-ink: #0b0c0e;
+				--p-inv-bg: #0a0c14; --p-inv-surface: #151a2b; --p-inv-ink: #eef0f3; --p-inv-muted: #a9afb9;
+				--p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #8aa4ff; --p-inv-action-ink: #0b0c0e;
+			}
+			/* the page flows: every section as tall as its content, one gap between them (the kit's one-screen
+			   sections left the page scattered, so the visitor asked for a denser page) */
+			:root { --flow: 112px; }
+			@media (max-width: 1023px) { :root { --flow: 88px; } }
+			@media (max-width: 639px) { :root { --flow: 64px; } }
+			main > :is(section, .section):not(.hero) { height: auto !important; min-height: 0 !important; display: block !important; padding: var(--flow) 0 0 !important; scroll-margin-top: calc(var(--nav) - var(--flow) + 24px); }
+			main > :is(section, .section):not(.hero) > .wrap { height: auto !important; }
+			main > :is(section, .section):not(.hero) > .wrap:not(.grid) { display: block !important; }
+			main { padding-bottom: var(--flow); }
+			footer.closing { height: auto !important; min-height: 0 !important; display: block !important; padding: var(--flow) 0 32px !important; }
+			footer.closing > .wrap { height: auto !important; display: grid !important; gap: var(--flow); }
+			/* one section heading style, and the small tag chips jobs and projects share: quiet, the accent stays for actions */
+			.sec-title { margin: 0; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.03em; }
+			.sec-head { display: grid; gap: var(--s-3); margin-bottom: var(--s-7); max-width: 60ch; }
+			.sec-head p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.5; }
+			h2.sec-title + * { margin-top: var(--s-6); }
+			.sub-title { margin: var(--s-7) 0 var(--s-2); font-size: 22px; line-height: 28px; font-weight: 560; letter-spacing: -0.01em; }
+			.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+			.tags li { height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 6px; font-size: 13px; line-height: 1;
+				color: var(--muted); border: 1px solid var(--line); }
+			/* the browser's own surfaces in the page's colours */
+			::selection { background: color-mix(in oklab, var(--accent) 26%, transparent); color: var(--ink); }
+			:root { accent-color: var(--accent); caret-color: var(--accent); scrollbar-color: color-mix(in oklab, var(--ink) 28%, transparent) var(--bg); }
+			/* dark: the closing band sits a step below the page, tinted toward the cobalt, with a hairline to start it */
+			html.dark footer.closing { border-top: 1px solid color-mix(in oklab, var(--p-accent) 18%, transparent); }
+			/* the nav marks the section on screen (Header's script sets aria-current="location") */
+			.nav__link[aria-current="location"]::after { content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor;
+				transform-origin: left; transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1); }
+			/* the mark draws in from the left when a new section takes over */
+			@starting-style { .nav__link[aria-current="location"]::after { transform: scaleX(0); } }
+			@media (prefers-reduced-motion: reduce) { .nav__link[aria-current="location"]::after { transition: none; } }
+			/* phones and tablets: nothing animates or transitions anywhere, so the page only scrolls */
+			html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
+			@media (max-width: 1023px) { .nav.is-open .nav__link[aria-current="location"]::after { left: 0; right: auto; width: 24px; bottom: 10px; } }
+		</style>
+		<!-- phones and tablets (under 1024px): no motion at all, so scrolling stays light. data-motion="off" stops the kit's
+		     layer (CSS and JS); html.still tells this page's own motion to stay put too -->
+		<script is:inline>if(matchMedia('(max-width: 1023px)').matches){document.documentElement.setAttribute('data-motion','off');document.documentElement.classList.add('still')}</script>
+		<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+		<script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+		<script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 	</head>
-	<body class="transition-colors duration-500">
-		<Background />
+	<body>
+		<!-- type: service (a developer people hire)
+		     deal: hero bento, nav nav-split, close close-type, footer footer-dark, buttons solid, mark monogram (IR),
+		     palette cool-grey-cobalt, type outfit; motion: Motion.astro (section reveals, hero side cards) -->
 		<Header />
 		<slot />
 		<Footer />
+		<Motion />
+		<script is:inline type="module" src="/assets/system.js"></script>
+		<script is:inline type="module" src="/assets/motion/motion.js"></script>
+		<script is:inline type="module" src="/assets/layout/layout.js"></script>
 	</body>
 </html>
-
-
-<style is:global>
-	:root {
-		color-scheme: light dark;
-	}
-
-	html {
-		font-family:  'Ubuntu', system-ui, sans-serif;
-		scroll-behavior: smooth;
-	}
-
-	body {
-		display: flex;
-		flex-direction: column;
-		min-height: 100vh;
-		
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		html {
-			scroll-behavior: auto;
-		}
-	}
-</style>

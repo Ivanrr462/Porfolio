@@ -1,21 +1,24 @@
 .goat-container {
   position: fixed;
-  bottom: -100%;
+  bottom: 0;
   right: 20px;
   z-index: 9999;
-  transition:
-    bottom 2.5s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 2s ease-out,
-    transform 2.5s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
   opacity: 0;
-  transform: scale(0.7) rotate(-5deg);
+  transform: translateY(110%) scale(0.7) rotate(-5deg);
+  /* the exit: quick, the system answering */
+  transition:
+    transform 450ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 300ms ease-out;
 }
 
 .goat-container.show {
-  bottom: 0;
   opacity: 1;
-  transform: scale(1) rotate(0deg);
+  transform: none;
+  /* the entrance: the slow, rare moment the easter egg is for */
+  transition:
+    transform 2.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 2s ease-out;
 }
 
 .goat-image {
@@ -25,6 +28,10 @@
   width: auto;
   display: block;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+}
+
+/* the glow runs only while the goat is on screen */
+.goat-container.show .goat-image {
   animation: subtle-glow 3s ease-in-out infinite;
 }
 
@@ -37,4 +44,9 @@
     filter: drop-shadow(0 20px 50px rgba(255, 215, 0, 0.3))
       drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goat-container, .goat-container.show { transform: none; transition: opacity 300ms ease-out; }
+  .goat-container.show .goat-image { animation: none; }
 }

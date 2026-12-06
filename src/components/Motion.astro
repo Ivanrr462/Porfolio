@@ -1,0 +1,95 @@
+---
+// The page's own motion, on top of the kit's (hero words, hover, press).
+// Everything here plays once, on a first look: the sections as they scroll in, the hero's side cards on load,
+// No motion on anything repeated (nav, theme, keyboard).
+// Reduced motion keeps only a short fade; nothing moves.
+---
+
+<style is:global>
+  :root { --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1); }
+
+  /* scroll reveal: html.rv is set by the script below, so without JS everything simply shows */
+  html.rv [data-reveal]:not(.is-in) { opacity: 0; }
+  html.rv [data-reveal].is-in { animation: rv-fade 360ms ease var(--d, 0ms) backwards; }
+  @keyframes rv-fade { from { opacity: 0; } }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    html.rv [data-reveal].is-in { animation: rv-up 620ms var(--ease-out-strong) var(--d, 0ms) backwards; }
+    @keyframes rv-up { from { opacity: 0; transform: translateY(14px); } }
+
+    /* hero side: the portrait and the two cards settle in after the headline, staggered */
+    .hb__side > * { animation: rv-card 560ms var(--ease-out-strong) backwards; }
+    .hb__side > :nth-child(1) { animation-delay: 180ms; }
+    .hb__side > :nth-child(2) { animation-delay: 270ms; }
+    .hb__side > :nth-child(3) { animation-delay: 330ms; }
+    @keyframes rv-card { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+
+    /* the "Now" dot is a live status: a slow ring says so three times, then rests */
+    .hb__live { position: relative; }
+    .hb__live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--live); animation: live-ring 2.4s ease-out 1.2s 3; }
+    @keyframes live-ring { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  // phones and tablets get no reveals at all (html.still, set in the head): every block simply shows
+  if ('IntersectionObserver' in window && !root.classList.contains('still')) {
+    // what reveals: each section's heading, then its blocks, staggered inside their own group
+    const groups: string[] = [
+      'main > section:not(.hero) h2',
+      '#experience > .wrap > .job', '#education .xp-more > div',
+      '#work .pj', '#skills .sk__group',
+      '#contact .contact-intro > *:not(h2)', '#contact .form',
+    ];
+    const steps = [0, 70, 120, 160, 190, 215, 235];   // short and not uniform: the later ones close up
+    const seen = new Set<Element>();
+    groups.forEach((sel) => {
+      const byParent = new Map<Element, Element[]>();
+      document.querySelectorAll(sel).forEach((el) => {
+        if (seen.has(el) || el.closest('.hero')) return;
+        seen.add(el);
+        const p = el.parentElement!;
+        byParent.set(p, [...(byParent.get(p) || []), el]);
+      });
+      byParent.forEach((els) => els.forEach((el, i) => {
+        el.setAttribute('data-reveal', '');
+        (el as HTMLElement).style.setProperty('--d', `${steps[Math.min(i, steps.length - 1)]}ms`);
+      }));
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      // the ones entering together keep their order but start from the first one's time
+      entries.filter((e) => e.isIntersecting).forEach((e) => {
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+
+    seen.forEach((el) => io.observe(el));
+    root.classList.add('rv');
+
+    // a jump (a nav link, a fast fling) can carry a block from below the screen to above it without it ever
+    // intersecting: anything already above the bottom edge shows, so nothing is left hidden behind the reader
+    const pending = () => [...seen].filter((el) => !el.classList.contains('is-in'));
+    let raf = 0;
+    const sweep = () => {
+      raf = 0;
+      const left = pending();
+      left.forEach((el) => {
+        if (el.getBoundingClientRect().top < innerHeight) {
+          el.classList.add('is-in');
+          io.unobserve(el);
+        }
+      });
+      if (!left.length) removeEventListener('scroll', onScroll);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(sweep); };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('hashchange', () => setTimeout(sweep, 50));
+    // a page opened at an anchor or restored mid-scroll shows what is already on screen at once, and a second
+    // sweep after 2s catches anything the observer missed while the page settled (fonts, images, a late jump)
+    requestAnimationFrame(sweep);
+    setTimeout(sweep, 2000);
+  }
+</script>

@@ -1,182 +1,100 @@
 ---
+import { EMAIL, EMAIL_ADDRESS, FORM_ENDPOINT, GITHUB, LINKEDIN } from '../data/site';
 ---
 
-<div class="max-w-2xl">
-  <p class="text-gray-600 dark:text-gray-400 mb-8 text-pretty">
-    Have a project in mind, a question, or just want to say hi? Fill out the form below and I'll get back to you as soon as possible.
-  </p>
-
-  <form id="contact-form" class="flex flex-col gap-5">
-    <!-- Hidden field for Formspree -->
-    <input type="hidden" name="_subject" value="New message from portfolio" />
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      <div class="flex flex-col gap-1.5">
-        <label for="name" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Name
-        </label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          required
-          placeholder="Your name"
-          class="px-4 py-2.5 rounded-lg text-sm outline-none transition-all duration-200
-            bg-white dark:bg-white/5
-            border border-gray-300 dark:border-white/10
-            text-gray-900 dark:text-white
-            placeholder:text-gray-400 dark:placeholder:text-gray-500
-            focus:border-blue-500 dark:focus:border-blue-400
-            focus:ring-2 focus:ring-blue-500/20 dark:focus:ring-blue-400/20"
-        />
-      </div>
-
-      <div class="flex flex-col gap-1.5">
-        <label for="email" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-          Email
-        </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          placeholder="your@email.com"
-          class="px-4 py-2.5 rounded-lg text-sm outline-none transition-all duration-200
-            bg-white dark:bg-white/5
-            border border-gray-300 dark:border-white/10
-            text-gray-900 dark:text-white
-            placeholder:text-gray-400 dark:placeholder:text-gray-500
-            focus:border-blue-500 dark:focus:border-blue-400
-            focus:ring-2 focus:ring-blue-500/20 dark:focus:ring-blue-400/20"
-        />
-      </div>
+<!-- booking-form recipe: the split, the text left, the form on the surface right. system.js checks the fields on
+     submit and posts to the Formspree address in data-endpoint; the sent line shows only after Formspree answers. -->
+<section class="section" id="contact" aria-labelledby="contact-h">
+  <div class="wrap grid grid--top">
+    <div class="span-7 stack-4 contact-intro">
+      <h2 id="contact-h">Contact</h2>
+      <p class="t-lead">Write to me about a role or a project. The form sends straight to my inbox.</p>
+      <p class="contact-email"><a class="contact-email__addr" href={EMAIL}>{EMAIL_ADDRESS}</a><button class="btn btn--secondary contact-email__copy" type="button" data-copy={EMAIL_ADDRESS}><span class="copy__face copy__face--idle">Copy</span><span class="copy__face copy__face--done" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Copied</span></button><span class="contact-email__done" role="status" aria-live="polite"></span></p>
+      <ul class="contact-links">
+        <li><a class="link" href={GITHUB} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>See my GitHub</a></li>
+        <li><a class="link" href={LINKEDIN} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="24" height="24" fill="#0a66c2" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.850 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.780-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>See my LinkedIn</a></li>
+      </ul>
     </div>
-
-    <div class="flex flex-col gap-1.5">
-      <label for="subject" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-        Subject
-      </label>
-      <input
-        id="subject"
-        name="subject"
-        type="text"
-        required
-        placeholder="What is this about?"
-        class="px-4 py-2.5 rounded-lg text-sm outline-none transition-all duration-200
-          bg-white dark:bg-white/5
-          border border-gray-300 dark:border-white/10
-          text-gray-900 dark:text-white
-          placeholder:text-gray-400 dark:placeholder:text-gray-500
-          focus:border-blue-500 dark:focus:border-blue-400
-          focus:ring-2 focus:ring-blue-500/20 dark:focus:ring-blue-400/20"
-      />
+    <div class="span-5 start-8">
+      <form
+        class="form"
+        action={FORM_ENDPOINT}
+        method="post"
+        data-endpoint={FORM_ENDPOINT}
+        data-sent="Your message is sent. I'll reply to the email you gave."
+        data-failed={`Not sent. Your message is still here: try again, or write to ${EMAIL_ADDRESS}.`}
+        novalidate
+      >
+        <input type="hidden" name="_subject" value="New message from portfolio" />
+        <!-- Formspree drops any message that fills this: people never see it -->
+        <input class="form__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="field"><label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err" />
+          <p class="field__error" id="f-name-err" hidden>Write your name.</p></div>
+        <div class="field"><label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err" />
+          <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@company.com.</p></div>
+        <div class="field field--full"><label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="8" required aria-describedby="f-message-err"></textarea>
+          <p class="field__error" id="f-message-err" hidden>Write a few words about what you need.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Send message</button></div>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
     </div>
+  </div>
+</section>
 
-    <div class="flex flex-col gap-1.5">
-      <label for="message" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-        Message
-      </label>
-      <textarea
-        id="message"
-        name="message"
-        required
-        rows="5"
-        placeholder="Tell me about your project or idea..."
-        class="px-4 py-2.5 rounded-lg text-sm outline-none transition-all duration-200 resize-none
-          bg-white dark:bg-white/5
-          border border-gray-300 dark:border-white/10
-          text-gray-900 dark:text-white
-          placeholder:text-gray-400 dark:placeholder:text-gray-500
-          focus:border-blue-500 dark:focus:border-blue-400
-          focus:ring-2 focus:ring-blue-500/20 dark:focus:ring-blue-400/20"
-      ></textarea>
-    </div>
-
-    <!-- Status messages -->
-    <div id="form-success" class="hidden items-center gap-2 px-4 py-3 rounded-lg
-      bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800
-      text-green-700 dark:text-green-400 text-sm">
-      <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-      Message sent! I'll get back to you soon.
-    </div>
-
-    <div id="form-error" class="hidden items-center gap-2 px-4 py-3 rounded-lg
-      bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800
-      text-red-700 dark:text-red-400 text-sm">
-      <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-      Something went wrong. Please try again or email me directly.
-    </div>
-
-    <button
-      type="submit"
-      id="submit-btn"
-      class="self-start flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium
-        transition-all duration-200 cursor-pointer
-        bg-blue-600 hover:bg-blue-700 active:scale-95
-        text-white shadow-sm hover:shadow-md"
-    >
-      <span id="btn-text">Send message</span>
-      <svg id="btn-arrow" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-      </svg>
-      <svg id="btn-spinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
-      </svg>
-    </button>
-  </form>
-</div>
+<style>
+  .contact-intro > * { max-width: 34rem; }
+  .contact-links { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+  .contact-links a { display: inline-flex; align-items: center; gap: var(--s-3); }
+  .contact-links svg { flex: none; }
+  .contact-email { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); }
+  .contact-email__addr { font-size: 20px; line-height: 28px; color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--ink) 30%, transparent); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .contact-email__copy { min-height: 36px; padding-block: 0; display: inline-grid; place-items: center; }
+  /* Copy -> Copied: both labels share one cell, so the button keeps its width; a short blur bridges the swap */
+  .copy__face { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px;
+    transition: opacity 200ms ease, filter 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .copy__face svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .copy__face--done { opacity: 0; filter: blur(2px); transform: scale(0.9); }
+  .contact-email__copy[data-state="done"] .copy__face--idle { opacity: 0; filter: blur(2px); transform: scale(0.9); }
+  .contact-email__copy[data-state="done"] .copy__face--done { opacity: 1; filter: none; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .copy__face { transition: opacity 150ms ease; transform: none !important; filter: none !important; } }
+  .contact-email__done { font-size: 14px; color: var(--muted); }
+  .contact-email__done.is-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .field__hint { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+  /* a field's reason and the form's status line arrive with a short fade, so the change is seen, not jumped to */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .field__error:not([hidden]) { animation: msg-in 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+    .form__status.is-new { animation: msg-in 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+  }
+  @keyframes msg-in { from { opacity: 0; transform: translateY(-4px); } }
+  .form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  #f-message { min-height: 160px; max-height: 360px; }
+  @media (min-width: 1024px) { #f-message { height: 220px; } }
+  /* stacked: the form keeps its distance from the links above it */
+  @media (max-width: 1023px) { #contact .grid { row-gap: var(--s-7); } }
+</style>
 
 <script>
-  const FORMSPREE_ID = "xgoqbjzv";
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    const done = b.nextElementSibling as HTMLElement | null;
+    let t = 0;
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy || '');
+        b.dataset.state = 'done';
+        if (done) { done.classList.add('is-sr'); done.textContent = 'Copied'; }   // the button shows it; this tells screen readers
+      } catch { if (done) { done.classList.remove('is-sr'); done.textContent = 'Select the address to copy it'; } }
+      clearTimeout(t); t = window.setTimeout(() => { delete b.dataset.state; if (done) done.textContent = ''; }, 1800);
+    });
+  });
 
-  const form = document.getElementById("contact-form") as HTMLFormElement;
-  const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
-  const btnText = document.getElementById("btn-text")!;
-  const btnArrow = document.getElementById("btn-arrow")!;
-  const btnSpinner = document.getElementById("btn-spinner")!;
-  const successMsg = document.getElementById("form-success")!;
-  const errorMsg = document.getElementById("form-error")!;
-
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    // Loading state
-    submitBtn.disabled = true;
-    btnText.textContent = "Sending...";
-    btnArrow.classList.add("hidden");
-    btnSpinner.classList.remove("hidden");
-    successMsg.classList.add("hidden");
-    errorMsg.classList.add("hidden");
-
-    try {
-      const data = new FormData(form);
-      const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-
-      if (response.ok) {
-        form.reset();
-        successMsg.classList.remove("hidden");
-        successMsg.classList.add("flex");
-      } else {
-        errorMsg.classList.remove("hidden");
-        errorMsg.classList.add("flex");
-      }
-    } catch {
-      errorMsg.classList.remove("hidden");
-      errorMsg.classList.add("flex");
-    } finally {
-      submitBtn.disabled = false;
-      btnText.textContent = "Send message";
-      btnArrow.classList.remove("hidden");
-      btnSpinner.classList.add("hidden");
-    }
+  // the status line is written by the kit; replay its entrance each time its words change
+  document.querySelectorAll<HTMLElement>('[data-form-status]').forEach((st) => {
+    new MutationObserver(() => {
+      st.classList.remove('is-new');
+      if (st.textContent) { void st.offsetWidth; st.classList.add('is-new'); }
+    }).observe(st, { childList: true, characterData: true, subtree: true });
   });
 </script>
