@@ -94,7 +94,8 @@ const outIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M
   .pj__text { margin: 0; color: var(--muted); font-size: 16px; line-height: 24px; }
   .pj__links { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: auto; padding-top: var(--s-2); }
   .pj__links .btn { gap: 8px; }
-  .pj__links svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* :global because the icons come in through set:html, which Astro does not scope */
+  .pj__links :global(svg) { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* the latest project: the screenshot wide, the words beside it */
   .pj--featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-bottom: var(--gutter); }
