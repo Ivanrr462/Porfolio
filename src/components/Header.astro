@@ -41,9 +41,11 @@ import { CV_HREF, CV_FILE } from '../data/site';
   .theme-toggle__sun, :global(html.dark) .theme-toggle__moon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
   :global(html.dark) .theme-toggle__sun { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .theme-toggle svg { transform: none !important; } .theme-toggle:active { transform: none; } }
-  /* under 1024 the bar's CV sits on the hero's first screen beside its filled button: here it is the outlined one */
-  @media (max-width: 1023px) {
-    .nav:not(.is-open) .nav__actions .btn--primary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+  /* the bar's CV is outlined at every size, so the first screen has one filled button, the hero's
+     (it keeps the kit's primary class: on phones the kit shows only that one in the closed bar) */
+  .nav:not(.is-open) .nav__actions .btn--primary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+  @media (hover: hover) and (pointer: fine) {
+    .nav:not(.is-open) .nav__actions .btn--primary:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
   }
   /* the theme change: the new theme spreads in a circle from the switch (the script drives the clip). The browser's
      own cross-fade is off, so the old page stays still underneath and only the circle moves. */

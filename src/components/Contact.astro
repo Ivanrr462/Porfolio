@@ -53,7 +53,7 @@ import { EMAIL, EMAIL_ADDRESS, FORM_ENDPOINT, GITHUB, LINKEDIN } from '../data/s
   .contact-email__addr { font-size: 20px; line-height: 28px; color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--ink) 30%, transparent); text-underline-offset: 4px; overflow-wrap: anywhere; }
   .contact-email__copy { min-height: 36px; padding-block: 0; display: inline-grid; place-items: center; }
   /* Copy -> Copied: both labels share one cell, so the button keeps its width; a short blur bridges the swap */
-  .copy__face { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px;
+  .copy__face { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px;
     transition: opacity 200ms ease, filter 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
   .copy__face svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .copy__face--done { opacity: 0; filter: blur(2px); transform: scale(0.9); }
@@ -62,7 +62,6 @@ import { EMAIL, EMAIL_ADDRESS, FORM_ENDPOINT, GITHUB, LINKEDIN } from '../data/s
   @media (prefers-reduced-motion: reduce) { .copy__face { transition: opacity 150ms ease; transform: none !important; filter: none !important; } }
   .contact-email__done { font-size: 14px; color: var(--muted); }
   .contact-email__done.is-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .field__hint { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); }
   /* a field's reason and the form's status line arrive with a short fade, so the change is seen, not jumped to */
   @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
     .field__error:not([hidden]) { animation: msg-in 200ms cubic-bezier(0.23, 1, 0.32, 1); }
