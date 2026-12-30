@@ -2,13 +2,12 @@
 // Same wording as the LinkedIn profile and the GitHub README (PERFIL-UNIFICADO.md)
 const INPETRANSFER = 'https://inpetransfer.com/';
 
-const HIGHLIGHTS = [
-  { title: 'B2B API', text: 'Development, maintenance and evolution of a REST API that allows external agencies to check available destinations and vehicles and make bookings from their own platforms.' },
-  { title: 'Laravel modernization', text: 'Development of a new booking management system, migrating the back office to a more scalable and maintainable architecture.' },
-  { title: 'Back office', text: 'Corrective and evolutionary maintenance of the internal booking management system, resolving critical issues and implementing functional improvements.' },
-  { title: 'Agency and supplier portals', text: 'Delivery of new features, such as hierarchical sub-agency management and rejection reason tracking.' },
-  { title: 'Online booking (WordPress and PHP)', text: 'Optimization of the search and booking process, interface redesign, UX/UI improvements and implementation of additional stops.' },
-  { title: 'Technology upgrade', text: 'Migration of the back office, portals and WordPress from PHP 7.4 to PHP 8.4, resolving incompatibilities and adapting the code.' },
+// The Inpetransfer work as one map: three ways in, the back office they connect to, the Laravel system replacing it.
+// php: the parts moved from PHP 7.4 to 8.4 (the strip under the map says so)
+const WAYS_IN = [
+  { title: 'Online booking', text: 'WordPress and PHP. Optimized search and booking, redesigned interface and additional stops', php: true },
+  { title: 'B2B API', text: 'REST API where external agencies check destinations and vehicles and book from their own platforms' },
+  { title: 'Agency and supplier portals', text: 'Hierarchical sub-agency management and rejection reason tracking', php: true },
 ];
 
 const EARLIER = [
@@ -56,12 +55,27 @@ const EARLIER = [
         <p class="job__meta">Málaga · On-site</p>
         <p class="job__text">Development and evolution of a technology platform for international transfer bookings, contributing to backend, frontend, B2B integrations and system modernization.</p>
         <ul class="tags"><li>Laravel</li><li>PHP 8.4</li><li>REST API</li><li>WordPress</li></ul>
-        <ul class="hl">
-          {HIGHLIGHTS.slice(0, 3).map(({ title, text }) => <li><h4>{title}</h4><p>{text}</p></li>)}
-        </ul>
-        <ul class="hl-more">
-          {HIGHLIGHTS.slice(3).map(({ title, text }) => <li><h4>{title}</h4><p>{text}</p></li>)}
-        </ul>
+        <div class="map">
+          {WAYS_IN.map(({ title, text, php }, i) => (
+            <>
+              <div class="map__node" style={`grid-row: ${i + 1}`}>
+                <h4>{title}{php && <span class="map__php">PHP 8.4</span>}</h4>
+                <p>{text}</p>
+              </div>
+              <span class="map__wire" style={`grid-row: ${i + 1}`} aria-hidden="true"></span>
+            </>
+          ))}
+          <div class="map__node map__hub">
+            <h4>Back office<span class="map__php">PHP 8.4</span></h4>
+            <p>Internal booking management. Critical issues resolved and functional improvements added</p>
+          </div>
+          <p class="map__move"><span>Migrating to</span><svg class="map__right" viewBox="0 0 64 12" aria-hidden="true"><path d="M1 6h61M57 1.5 62 6l-5 4.5"/></svg><svg class="map__down" viewBox="0 0 12 24" aria-hidden="true"><path d="M6 1v21M1.5 17 6 22l4.5-5"/></svg></p>
+          <div class="map__node map__next">
+            <h4>New system in Laravel</h4>
+            <p>New booking management system on a more scalable and maintainable architecture</p>
+          </div>
+          <p class="map__base"><strong>PHP 7.4 → 8.4</strong>Back office, portals and WordPress migrated, resolving incompatibilities and adapting the code</p>
+        </div>
       </div>
     </article>
 
@@ -92,25 +106,42 @@ const EARLIER = [
   .job__points li { text-wrap: pretty; }
   .job__points li::marker { color: var(--accent); }
 
-  /* the Inpetransfer highlights: the three biggest as tiles, three a row */
-  .hl { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .hl li { padding: 16px; border-radius: var(--r-md); background: var(--surface); }
-  .hl h4 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; }
-  .hl p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: pretty; }
+  /* the Inpetransfer map: ways in | wires | back office | arrow | the new system, and the PHP strip under it all */
+  .map { --wire: color-mix(in oklab, var(--ink) 28%, transparent); margin-top: var(--s-4);
+    display: grid; grid-template-columns: minmax(0, 5fr) 40px minmax(0, 4fr) 88px minmax(0, 4fr); grid-template-rows: repeat(3, 1fr) auto; row-gap: 12px; }
+  .map__node { grid-column: 1; padding: 16px; border-radius: var(--r-md); background: var(--surface); }
+  .map h4 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; font-size: 16px; line-height: 24px; font-weight: 500; }
+  .map__node p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: pretty; }
+  .map__php { font-family: var(--font-data); font-size: 13px; font-weight: 400; color: var(--muted); }
+  .map__hub { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
+  .map__next { grid-column: 5; grid-row: 1 / span 3; align-self: center; background: none; box-shadow: inset 0 0 0 1px var(--accent); }
+  /* wires: each row runs to a shared upright, the middle one carries on to the back office */
+  .map__wire { grid-column: 2; position: relative; }
+  .map__wire::before, .map__wire::after { content: ""; position: absolute; background: var(--wire); }
+  .map__wire::before { left: 0; top: 50%; width: 20px; height: 1px; }
+  .map__wire::after { left: 20px; top: -6px; bottom: -6px; width: 1px; }
+  .map__wire:nth-of-type(1)::after { top: 50%; }
+  .map__wire:nth-of-type(2)::before { width: 100%; }
+  .map__wire:nth-of-type(3)::after { bottom: 50%; }
+  .map__move { grid-column: 4; grid-row: 1 / span 3; align-self: center; justify-self: center; margin: 0; display: grid; justify-items: center; gap: 4px; font-size: 13px; line-height: 16px; color: var(--muted); transform: translateY(-10px); }
+  .map__move svg { width: 64px; height: 12px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .map__down { display: none; }
+  .map__base { grid-column: 1 / -1; grid-row: 4; margin: 0; padding: 12px 16px; border-radius: var(--r-md); border: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0 16px; font-size: 14px; line-height: 24px; color: var(--muted); }
+  .map__base strong { font-family: var(--font-data); font-size: 13px; font-weight: 400; color: var(--ink); }
 
-  /* the other three: the same words, lighter, no tile */
-  .hl-more { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) 12px; }
-  .hl-more li { padding: 4px 16px 0; }
-  .hl-more h4 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; }
-  .hl-more p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--muted); text-wrap: pretty; }
-
-  @media (max-width: 1023px) {
-    .hl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hl-more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* narrower: the same map read from top to bottom */
+  @media (max-width: 1099px) {
+    .map { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 8px; }
+    .map > * { grid-column: 1; grid-row: auto !important; }
+    .map__wire { display: none; }
+    .map__wire:nth-of-type(3) { display: block; height: 24px; margin-block: -8px; }
+    .map__wire:nth-of-type(3)::before { display: none; }
+    .map__wire:nth-of-type(3)::after { left: 50%; top: 0; bottom: 0; }
+    .map__move { grid-auto-flow: column; align-items: center; gap: 8px; transform: none; padding-block: 4px; }
+    .map__right { display: none; }
+    .map__move .map__down { display: block; width: 12px; height: 24px; }
   }
   @media (max-width: 639px) {
     .job { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-5); }
-    .hl, .hl-more { grid-template-columns: minmax(0, 1fr); }
-    .hl-more li { padding: 0; }
   }
 </style>
