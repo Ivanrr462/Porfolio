@@ -96,6 +96,8 @@ const shareImage = new URL('/share.jpg', site).href;
 			.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 			.tags li { height: 24px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 6px; font-size: 13px; line-height: 1;
 				color: var(--muted); border: 1px solid var(--line); }
+			/* links to a place on this page glide there; with reduced motion they jump, as before */
+			@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 			/* the browser's own surfaces in the page's colours */
 			::selection { background: color-mix(in oklab, var(--accent) 26%, transparent); color: var(--ink); }
 			:root { accent-color: var(--accent); caret-color: var(--accent); scrollbar-color: color-mix(in oklab, var(--ink) 28%, transparent) var(--bg); }
