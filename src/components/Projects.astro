@@ -11,6 +11,7 @@ const FEATURED = {
   tags: ['Python', 'JavaScript'],
   github: 'https://github.com/Ivanrr462/PhotoBridge',
   link: 'https://photobridge.es/',
+  caseStudy: '/photobridge/',
   image: photobridgeImg,
   alt: 'The PhotoBridge app on a computer: a QR code to scan with the phone, three steps to send photos and the folder where they are saved',
 };
@@ -36,6 +37,7 @@ const PROJECTS = [
 ];
 
 const codeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';
+const docIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg>';
 const outIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 ---
 
@@ -56,6 +58,7 @@ const outIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M
         <div class="pj__links">
           <a class="btn btn--primary btn--sm" href={FEATURED.link} target="_blank" rel="noopener noreferrer"><Fragment set:html={outIcon} />Live site</a>
           <a class="btn btn--secondary btn--sm" href={FEATURED.github} target="_blank" rel="noopener noreferrer"><Fragment set:html={codeIcon} />Code</a>
+          <a class="btn btn--secondary btn--sm" href={FEATURED.caseStudy}><Fragment set:html={docIcon} />Case study</a>
         </div>
       </div>
     </article>

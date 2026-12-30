@@ -1,6 +1,8 @@
 ---
 import Mark from './Mark.astro';
 import { CV_HREF, CV_FILE, GITHUB, LINKEDIN, EMAIL } from '../data/site';
+// on the home page the links glide to their section; from any other page they go back to it
+const home = Astro.url.pathname === '/' ? '' : '/';
 const year = new Date().getFullYear();
 ---
 
@@ -16,14 +18,14 @@ const year = new Date().getFullYear();
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><Mark />Iván Ríos</a>
+          <a class="nav__logo" href={home || "#top"}><Mark />Iván Ríos</a>
           <p class="footer__lede"><span class="nw">Full Stack Developer</span><br /><span class="nw">PHP · Laravel · REST API · Astro</span></p>
         </div>
-        <div class="span-2 start-9 footer__col"><p class="footer__h">On this page</p><ul>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#work">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
+        <div class="span-2 start-9 footer__col"><p class="footer__h">{home ? 'Portfolio' : 'On this page'}</p><ul>
+          <li><a href={`${home}#experience`}>Experience</a></li>
+          <li><a href={`${home}#work`}>Projects</a></li>
+          <li><a href={`${home}#skills`}>Skills</a></li>
+          <li><a href={`${home}#contact`}>Contact</a></li>
         </ul></div>
         <div class="span-2 footer__col"><p class="footer__h">Elsewhere</p><ul>
           <li><a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a></li>
